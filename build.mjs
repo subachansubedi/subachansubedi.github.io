@@ -25,7 +25,7 @@ function page(path,title,desc,body,info){
 <title>${title}</title><meta name="description" content="${desc}">
 ${missing?'<meta name="robots" content="noindex">':`<link rel="canonical" href="${host+path}">`}
 <link rel="icon" href="/assets/ss.svg"><link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/newsreader.woff2">
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/style.css?v=3">
 <meta property="og:title" content="${title}"><meta property="og:description" content="${desc}"><meta property="og:type" content="website">
 <meta property="og:url" content="${host+path}"><meta property="og:image" content="${host}/assets/share.jpg"><meta name="twitter:card" content="summary_large_image">
 ${info?`<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org',url:host+path,...info})}</script>`:''}
