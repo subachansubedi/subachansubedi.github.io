@@ -1,5 +1,5 @@
+import {table} from './table.mjs'
 import {readFileSync,writeFileSync,mkdirSync,existsSync} from 'node:fs'
-import {surface} from './surface.mjs'
 const read=file=>JSON.parse(readFileSync(file,'utf8'))
 const p=read('profile.json'), projects=read('projects.json')
 const host='https://subachansubedi.github.io'
@@ -27,7 +27,7 @@ ${missing?'<meta name="robots" content="noindex">':`<link rel="canonical" href="
 <link rel="icon" href="/assets/ss.svg"><link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/newsreader.woff2">
 <link rel="stylesheet" href="/style.css">
 <meta property="og:title" content="${title}"><meta property="og:description" content="${desc}"><meta property="og:type" content="website">
-<meta property="og:url" content="${host+path}"><meta property="og:image" content="${host}/assets/share.png"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="${host+path}"><meta property="og:image" content="${host}/assets/share.jpg"><meta name="twitter:card" content="summary_large_image">
 ${info?`<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org',url:host+path,...info})}</script>`:''}
 </head><body id="top"><div class="wrap">${header}<main tabindex="-1" id="main">${body}</main>${footer}</div></body></html>`)
 }
@@ -50,14 +50,12 @@ const home=`<section class="hero"><div>
 <div class="tag role">${p.role}</div>
 <h1>${p.name.split(' ')[0]} <em>${p.name.split(' ').slice(1).join(' ')}</em></h1>
 <p>${p.intro}</p><div class="links"><a class="button" href="#projects">View projects ↓</a>${resume}${social}</div></div>
-<figure class="art"><img fetchpriority="high" src="/assets/surface.svg" width="640" height="420" alt="Illustrative lognormal claim distributions at varying levels of dispersion">
-<figcaption><details><summary tabindex="0">Fig. 01 &nbsp; / &nbsp; Claim severity model <span></span></summary><p>Each curve illustrates a possible distribution of claim sizes. I held the median at €1,172 from the <a href="/projects/auto/">auto study</a> and varied the log-scale standard deviation from 0.33 to 1.22. These curves illustrate uncertainty around a common median.</p></details></figcaption></figure></section>
+<figure class="art"><img fetchpriority="high" src="/assets/analysis.webp" width="1080" height="720" alt="Insurance analysis on a laptop. Increasing the deductible from zero to €2,000 reduced modeled paid losses by 48.2%, from €59.91 million to €31.05 million.">${table}</figure></section>
 <section id="projects"><div class="heading"><h2>Selected projects</h2><span class="tag">${String(projects.length).padStart(2,'0')} case studies</span></div>
 ${projects.map(feature).join('')}</section>
 <section id="about" class="split"><div><h2>About me</h2><p>${p.about}</p><p>${p.focus}</p><a class="under" href="${p.linkedin}">Experience on LinkedIn ${out}</a>${optional('Experience',p.experience)}</div>
 <div><div class="tag">Education</div><h3>${p.school}</h3><p>${p.degree}<br>Minor in ${p.minor}<br>Expected ${p.graduation} · ${p.location}</p><p>${p.honors}</p><div class="tag">Selected coursework</div><p>${p.courses}</p>${optional('Actuarial exams',p.exams)}</div></section>
 <section id="skills"><h2>Skills in practice</h2>${p.skills.map(([title,tools,slug])=>`<a class="skill" href="/projects/${slug}/"><strong>${title}</strong><span>${tools}</span><span aria-hidden="true">→</span></a>`).join('')}</section>`
-writeFileSync('assets/surface.svg',surface())
 page('/',p.name+' | Actuarial & Risk Analytics',p.intro,home,{'@type':'Person',name:p.name,sameAs:[p.github,p.linkedin],affiliation:{'@type':'CollegeOrUniversity',name:p.school}})
 for(const [i,x] of projects.entries()){
  const next=projects[(i+1)%projects.length]
