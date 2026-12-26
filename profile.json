@@ -1,0 +1,52 @@
+{
+  "name": "Subachan Subedi",
+  "role": "Aspiring actuarial professional",
+  "location": "Tampa, Florida",
+  "email": "subachansubedi@gmail.com",
+  "linkedin": "https://www.linkedin.com/in/subachan-subedi-624641331/",
+  "github": "https://github.com/subachansubedi",
+  "intro": "I’m a computer science major and actuarial science minor at the University of South Florida, graduating in May 2028. I use SQL and Python to study what drives insurance costs.",
+  "about": "I’m interested in the assumptions behind a price. In my auto insurance study, a single claim accounted for more than a third of losses among the youngest drivers. That made me ask how much of the apparent difference between groups would survive a second look.",
+  "focus": "I use SQL to check the records behind a result, Python to test explanations, and Excel or Power BI to show how a decision changes under different assumptions. I’m looking for internships in actuarial work, insurance analytics and financial risk.",
+  "school": "University of South Florida",
+  "degree": "B.S. Computer Science",
+  "minor": "Actuarial Science",
+  "graduation": "May 2028",
+  "honors": "3.93 GPA · USF Green and Gold Presidential Award",
+  "courses": "Probability and statistics, actuarial mathematics, insurance principles, risk analytics, database design and accounting.",
+  "resume": "",
+  "experience": [],
+  "exams": [],
+  "skills": [
+    [
+      "Actuarial & financial analysis",
+      "Claim frequency, severity, pure premium, present value and scenario analysis",
+      "auto"
+    ],
+    [
+      "Programming & data analysis",
+      "Python, pandas, NumPy, scikit-learn",
+      "churn"
+    ],
+    [
+      "Databases",
+      "PostgreSQL, joins, data validation and aggregation",
+      "retail"
+    ],
+    [
+      "Business intelligence",
+      "Power BI, DAX, Power Query and data modeling",
+      "insurance"
+    ],
+    [
+      "Data visualization",
+      "Excel dashboards, PivotCharts and slicers",
+      "bank"
+    ],
+    [
+      "Development & reporting",
+      "GitHub, Jupyter notebooks and documented SQL checks",
+      "supply"
+    ]
+  ]
+}

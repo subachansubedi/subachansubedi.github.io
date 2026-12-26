@@ -1,0 +1,224 @@
+[
+  {
+    "slug": "auto",
+    "title": "Personal Auto Insurance Risk & Pure Premium Analysis",
+    "category": "Actuarial analysis",
+    "repo": "auto-insurance-risk-pure-premium-analysis",
+    "tools": "PostgreSQL, Python, Excel",
+    "summary": "Across 678,013 French motor insurance records, drivers aged 18–24 had more than twice as many claims per year of coverage as drivers aged 35–44. I separated claim frequency from claim size to see what drove the cost difference.",
+    "question": "How much did claims cost per year of coverage, and how sensitive was that estimate to a single large loss?",
+    "scope": "The historical portfolio covers 358,499 exposure-years. One exposure-year represents a full year of insurance coverage. I matched 26,444 claims to policies.",
+    "prep": "I summed claims by policy in PostgreSQL before joining them to the policy table. That kept policies with zero claims and counted coverage time only once. I set aside 195 unmatched claims and flagged 9,117 policies where reported and matched counts differed.",
+    "method": "I divided total losses by years of coverage to calculate pure premium. In Python, I compared claim counts with a Poisson benchmark that accounts for time insured. In Excel, I tested how deductibles, inflation, payment timing and expenses changed an illustrative premium.",
+    "findings": "Claims cost €167.11 per exposure-year across the portfolio. For drivers aged 18–24, one claim accounted for 34.7% of losses. Excluding it as a sensitivity test lowered that group’s cost from €940.12 to €613.81 per exposure-year.",
+    "advice": "I would show both estimates in a pricing review and check whether the age pattern persists after accounting for vehicle and geographic differences.",
+    "limits": "These comparisons cannot isolate the effect of age. The data omit charged premiums and currency codes. I use euros by convention for this French dataset. The Excel base case of €232.52 per exposure-year depends on assumed expenses, margin and payment timing.",
+    "chart": {
+      "title": "Claims per 100 exposure-years by driver age",
+      "unit": "",
+      "labels": [
+        "18–24",
+        "25–34",
+        "35–44",
+        "45–54",
+        "55–64",
+        "65–100"
+      ],
+      "values": [
+        16.1,
+        7.7,
+        7.09,
+        7.57,
+        6.41,
+        5.97
+      ],
+      "note": "Matched claims only. The portfolio averaged 7.38 claims per 100 exposure-years."
+    },
+    "source": "outputs/frequency_analysis.csv",
+    "takeaway": "Drivers aged 18–24 had more than twice the claim frequency of drivers aged 35–44. One claim accounted for 34.7% of the younger group’s losses.",
+    "report": "report/Auto_Insurance_Risk_Premium_Analysis.pdf",
+    "model": "excel/Auto_Insurance_Risk_Premium_Model.xlsx"
+  },
+  {
+    "slug": "insurance",
+    "title": "Insurance Portfolio Intelligence",
+    "category": "Insurance analytics",
+    "repo": "insurance-portfolio-intelligence",
+    "tools": "Power BI, Power Query, DAX, PostgreSQL, Python",
+    "summary": "Three states accounted for 33.71% of modeled annual premium on active records. I built a six-page Power BI dashboard to trace that concentration and check which geographic comparisons the data could support.",
+    "question": "Where does the portfolio depend most on premium from a few states, and can managers trust a regional breakdown?",
+    "scope": "Seven CSV files cover 10,000 policy records, customer details, products and the sales hierarchy. The 7,332 active records represent 7,299 distinct active policy numbers.",
+    "prep": "I linked policy records to customers, plans and sales teams in Power Query and the Power BI model. I checked row counts against distinct policy numbers in SQL to explain why the two totals differ.",
+    "method": "I annualized each monthly payment by multiplying by 12 and each quarterly payment by four. I used DAX measures for the dashboard and grouped active records by state in SQL to check each state’s share of total annual premium.",
+    "findings": "Minnesota, Wisconsin and New Jersey accounted for about $8.57 million of $25.43 million in modeled annual premium. The region field was blank for 76.30% of all records, limiting comparisons across regional teams.",
+    "advice": "I would start with a state-level concentration review, then rebuild the state-to-region mapping and reconcile totals before comparing regional managers.",
+    "limits": "Annualized premium describes the payment schedule. Actual cash collections would require transaction records. The geographic pattern applies only to this dataset.",
+    "chart": {
+      "title": "Modeled annual premium by state, in millions",
+      "unit": "$",
+      "labels": [
+        "Minnesota",
+        "Wisconsin",
+        "New Jersey"
+      ],
+      "values": [
+        3.21,
+        2.82,
+        2.54
+      ],
+      "note": "Top three states by active annual premium. Shares use unrounded amounts."
+    },
+    "source": "Img/dashboard/page-2.png",
+    "preview": "Img/dashboard/page-2.png",
+    "takeaway": "Three states accounted for 33.71% of modeled annual premium. Missing regions made state totals a better starting point for review.",
+    "size": [
+      1440,
+      916
+    ]
+  },
+  {
+    "slug": "retail",
+    "title": "Consumer Electronics Retail Sales & Warranty Analytics",
+    "category": "Warranty risk",
+    "tools": "PostgreSQL, Python, pandas",
+    "summary": "Across 1,040,200 sales records, 30,000 warranty claims set a baseline for testing how a rise in claim volume would affect workload.",
+    "question": "How many more claims would the warranty team handle if claim frequency rose while sales stayed flat?",
+    "scope": "The published analysis covers electronics sales, products, stores and warranty records. The exposure measure is sales transactions, even when a transaction contains multiple units.",
+    "prep": "I checked for unmatched keys and claims dated before purchase in SQL. In Python I joined warranty records to sales and excluded negative delays from the timing analysis.",
+    "method": "I compared claim rates by price band and product age, then held the sales count fixed while increasing claims by 10%, 20% and 30%.",
+    "findings": "The baseline was 2.88 claims per 100 sales. A 20% increase would bring the total to 36,000 claims, or 3.46 per 100 sales.",
+    "advice": "Use the additional 6,000 claims in the middle scenario to test staffing capacity. Collect repair costs by product before converting the extra workload into a financial estimate.",
+    "limits": "These scenarios illustrate sensitivity to claim volume. They cannot predict future claims or warranty costs. Only 27,313 claims met the timing analysis criteria.",
+    "chart": {
+      "title": "Claim rate under volume stress",
+      "unit": "%",
+      "labels": [
+        "Baseline",
+        "+10% claims",
+        "+20% claims",
+        "+30% claims"
+      ],
+      "values": [
+        2.88,
+        3.17,
+        3.46,
+        3.75
+      ],
+      "note": "Claims per 100 sales records at fixed exposure. Only the baseline is observed."
+    },
+    "source": "actuarial-risk-analysis/outputs/stress_test_results.csv",
+    "repo": "Consumer-Electronics-Retail-Sales-Warranty-Analytics",
+    "takeaway": "At fixed sales volume, a 20% increase in claims would mean 6,000 more cases for the warranty team."
+  },
+  {
+    "slug": "bank",
+    "title": "Bank Loan Portfolio Analysis",
+    "category": "Credit risk",
+    "tools": "Excel, PivotTables, PivotCharts",
+    "summary": "Of 38,576 loans, 13.82% were charged off. A closer look at term length reveals why that single rate can mislead.",
+    "question": "How does the share of charged-off loans differ between three-year and five-year terms?",
+    "scope": "The file covers $435.76 million in funded loans. Each record includes a term, loan grade, amount and payment status.",
+    "prep": "I checked the loan IDs for duplicates and kept current loans separate from fully paid loans in the comparison.",
+    "method": "I built two Excel dashboards with linked formulas and slicers. For this comparison, I divided charged-off records by all loans within each term.",
+    "findings": "The file shows 2,310 charge-offs among 10,339 five-year loans, compared with 3,023 among 28,237 three-year loans. All 1,098 loans still marked current were in the five-year group.",
+    "advice": "Compare loans issued in the same period and grade at equal months since origination before adjusting credit policy.",
+    "limits": "These are observed status shares. Unresolved loans and differences in borrower mix make the gap an unreliable estimate of the effect of term length.",
+    "chart": {
+      "title": "Share of loans charged off",
+      "unit": "%",
+      "labels": [
+        "36 months",
+        "60 months"
+      ],
+      "values": [
+        10.71,
+        22.34
+      ],
+      "note": "Calculated from the loan file. Each denominator includes all loans in that term."
+    },
+    "source": "Data/financial_loan.csv",
+    "repo": "bank-loan-portfolio-analysis",
+    "preview": "Screenshots/summary.png",
+    "takeaway": "Charge-offs were twice as common on five-year loans. All 1,098 unresolved loans also fell into that group.",
+    "size": [
+      1440,
+      697
+    ]
+  },
+  {
+    "slug": "churn",
+    "title": "Customer Churn & Retention Analytics",
+    "category": "Customer analytics",
+    "tools": "PostgreSQL, Power BI, Python, scikit-learn",
+    "summary": "Month-to-month customers accounted for 1,529 of 1,732 departures. I examined where a retention trial could reach the most customers.",
+    "question": "Which contract group should a telecom retention team approach first?",
+    "scope": "The dataset contains 6,418 customers, including 411 recent joiners. It records service choices, contract type and customer status.",
+    "prep": "I used SQL to standardize missing service fields and separate new accounts from customers with a known outcome.",
+    "method": "I compared contract groups in Power BI. A separate Python notebook encodes service categories and trains a random forest on historical outcomes, excluding customer IDs and recorded reasons for leaving.",
+    "findings": "Of 3,286 monthly customers, 46.5% had left. The corresponding shares were 11.0% for annual contracts and 2.7% for two-year agreements.",
+    "advice": "Test a renewal offer with a random sample of monthly customers. Use a control group to measure extra renewals and compare their value with the cost of the offer.",
+    "limits": "The dashboard denominator includes recent joiners. Customers choose their contracts, so the observed gap cannot establish how much switching contracts would change churn.",
+    "chart": {
+      "title": "Churn by contract length",
+      "unit": "%",
+      "labels": [
+        "Monthly",
+        "One year",
+        "Two years"
+      ],
+      "values": [
+        46.5,
+        11,
+        2.7
+      ],
+      "note": "Departures divided by all customers in each contract group, including recent joiners."
+    },
+    "source": "Dataset/Customer_Data.csv",
+    "repo": "customer-churn-retention-analytics",
+    "preview": "Img/summary-dashboard.png",
+    "takeaway": "Monthly contracts accounted for 1,529 of 1,732 departures, making them the first group I’d test with a renewal offer.",
+    "size": [
+      1440,
+      832
+    ]
+  },
+  {
+    "slug": "supply",
+    "title": "Supply Chain & Logistics Analytics",
+    "category": "Business intelligence",
+    "tools": "Power BI, SQL, Python",
+    "summary": "I traced the relationship between discounts and profit across 8,500 simulated sales, then checked the dashboard totals against SQL.",
+    "question": "Which discounts deserve closer review before the next pricing cycle?",
+    "scope": "A synthetic electronics supply chain covers sales, procurement, production, inventory and 7,500 shipments over 2023 and 2024.",
+    "prep": "I checked the source tables and used shared product and calendar keys to compare operations while keeping orders and shipments at their original level of detail.",
+    "method": "I built a six-page Power BI dashboard, explored operations in Python and grouped sales into four discount bands in SQL. For each band I divided total profit by revenue before discounts.",
+    "findings": "Profit per $100 of gross sales fell from $31.29 on full-price lines to $11.39 across the 920 lines discounted by at least 11%.",
+    "advice": "Review deep discounts by product and sales channel. Estimate how many additional units each promotion would need to sell to preserve total profit.",
+    "limits": "Discounts directly reduce modeled profit. These synthetic records cannot establish whether a promotion generated enough extra demand to offset the reduction.",
+    "chart": {
+      "title": "Profit as a share of gross sales",
+      "unit": "%",
+      "labels": [
+        "No discount",
+        "1–5% off",
+        "6–10% off",
+        "11%+ off"
+      ],
+      "values": [
+        31.29,
+        26.3,
+        21.3,
+        11.39
+      ],
+      "note": "Query I04 uses gross sales. The project report’s overall margin uses net sales."
+    },
+    "source": "Sql File/business_insight_queries.sql",
+    "repo": "Supply-Chain-And-Logistics-Analytics",
+    "preview": "Dashboard SS/overview.png",
+    "takeaway": "In simulated sales, profit per $100 of gross revenue fell from $31.29 without discounts to $11.39 at discounts of 11% or more.",
+    "size": [
+      1440,
+      811
+    ]
+  }
+]
