@@ -21,7 +21,7 @@
     ],
     [
       "Teaching and communication",
-      "When I taught accounting and mathematics, I started with a worked example. I take the same approach in my case studies by explaining the business question, the calculation and the limits of the result."
+      "I taught Cambridge International GCE A Level courses in accounting, mathematics, economics and business. I often started with a worked example. Today I use the same approach to explain how a calculation informs a business decision and where its limits lie."
     ],
     [
       "My next step",
@@ -34,15 +34,20 @@
   "graduation": "May 2028",
   "honors": "3.93 GPA · USF Green and Gold Presidential Award",
   "courses": {
-    "Actuarial science & mathematics": [
-      "MAP 3170|Introduction to Actuarial Mathematics|Fall 2026",
-      "RMI 3011|Principles of Insurance|Fall 2026",
-      "EGN 3443|Probability and Statistics for Engineers",
-      "EGN 4450|Introduction to Linear Systems"
+    "Actuarial science & insurance": [
+      "MAP 3170|Introduction to Actuarial Mathematics",
+      "RMI 3011|Principles of Insurance",
+      "RMI 4292|Insurance Operations",
+      "MAC 1147|Mathematics",
+      "MAC 2311|Calculus AB",
+      "MAC 2312|Calculus BC"
     ],
-    "Computer science": [
-      "CEN 4020|Software Engineering|Fall 2026",
-      "COP 4710|Database Design|Fall 2026",
+    "Computer science & engineering": [
+      "CEN 4020|Software Engineering",
+      "CDA 4205|Computer Architecture",
+      "CDA 4205L|Computer Architecture Lab",
+      "CNT 4419|Secure Coding",
+      "CIS 4930|Computing Tools for Workforce",
       "COP 4530|Data Structures",
       "COT 4210|Automata Theory and Formal Languages",
       "CDA 3201|Computer Logic and Design",
@@ -51,25 +56,24 @@
       "CDA 3103|Computer Organization",
       "COT 3100|Introduction to Discrete Structures",
       "COP 3514|Program Design",
-      "COP 2510|Programming Concepts"
+      "COP 2510|Programming Concepts",
+      "EGN 3000|Foundations of Engineering",
+      "EGN 3000L|Foundations of Engineering Lab",
+      "EGN 4905|Independent Study"
     ],
-    "Cambridge exam credits at USF": [
-      "MAC 1147|Mathematics",
-      "MAC 2311|Calculus AB",
-      "MAC 2312|Calculus BC",
+    "Data analytics & business": [
+      "COP 4710|Database Design",
+      "EGN 3443|Probability and Statistics for Engineers",
+      "EGN 4450|Introduction to Linear Systems",
       "ACG 2001|Accounting",
       "ACG 3074|Accounting",
       "ECO 1000|Economics",
       "ECO 2013|Macroeconomics",
       "ECO 2023|Microeconomics",
       "GEB 2011|Business and Management",
-      "GEB 2930|Business Studies",
-      "IDS 2110|General Paper"
+      "GEB 2930|Business Studies"
     ],
-    "Engineering, science & general education": [
-      "EGN 3000|Foundations of Engineering",
-      "EGN 3000L|Foundations of Engineering Lab",
-      "EGN 4905|Independent Study",
+    "Science & general education": [
       "PHY 2020|Conceptual Physics",
       "PHY 2048|General Physics I",
       "PHY 2048L|General Physics I Laboratory",
@@ -79,7 +83,8 @@
       "ENC 1101|Composition I",
       "HUM 1020|Introduction to Humanities",
       "GEO 2400|Human Geography",
-      "POS 2041|American National Government"
+      "POS 2041|American National Government",
+      "IDS 2110|General Paper"
     ]
   },
   "resume": "",
@@ -152,7 +157,7 @@
       "Economics",
       "Business",
       "General Paper"
-    ]
-  },
-  "deansList": "Fall 2024, Spring 2025 and Spring 2026"
+    ],
+    "gpa": "3.8"
+  }
 }

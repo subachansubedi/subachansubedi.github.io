@@ -55,13 +55,13 @@ const home=`<section class="hero"><div>
 <div class="education"><h2>Education</h2>
 <h3>${p.school}</h3><strong>${p.degree} · Minor in ${p.minor}</strong>
 <p>Expected ${p.graduation} · ${p.location}<br>${p.honors}</p>
-<p>Dean’s List · ${p.deansList}</p>${optional('Actuarial exams',p.exams)}
+${optional('Actuarial exams',p.exams)}
 <h3>${p.highSchool.name}</h3><strong>${p.highSchool.degree}</strong>
-<p>${p.highSchool.dates}<br>${p.highSchool.subjects.join(' · ')}</p>
+<p>${p.highSchool.dates} · ${p.highSchool.gpa} GPA<br>${p.highSchool.subjects.join(' · ')}</p>
 <h3>Coursework</h3>
 ${Object.entries(p.courses).map(([area,rows])=>`<details><summary>${area}</summary><ul>${rows.map(row=>{
- const [code,title,term]=row.split('|')
- return `<li><span>${code}</span><div>${title}${term?`<small>${term} · Listed in progress</small>`:''}</div></li>`
+ const [code,title]=row.split('|')
+ return `<li><span>${code}</span><div>${title}</div></li>`
 }).join('')}</ul></details>`).join('')}
 </div></section>
 <section id="experience">
