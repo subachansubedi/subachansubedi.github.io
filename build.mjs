@@ -12,7 +12,7 @@ const out='<span aria-hidden="true">↗</span>'
 const social=`<a href="${p.github}">GitHub ${out}</a><a href="${p.linkedin}">LinkedIn ${out}</a>`
 const resume=p.resume?`<a href="/${p.resume}">View résumé ${out}</a>`:''
 const logo=`<a class="brand" href="/" aria-label="${p.name} home"><img src="/assets/ss.svg" width="48" height="43" alt=""></a>`
-const header=`<a tabindex="0" class="skip" href="#main">Skip to content</a><header>${logo}<nav><a href="/#projects">Projects</a><a href="/#about">About</a><a href="/#skills">Skills</a><a class="contact" href="/#contact">Contact ↓</a></nav></header>`
+const header=`<a tabindex="0" class="skip" href="#main">Skip to content</a><header>${logo}<nav><a href="/#about">About</a><a href="/#skills">Skills</a><a href="/#projects">Projects</a><a class="contact" href="/#contact">Contact ↓</a></nav></header>`
 const footer=`<footer id="contact"><div class="tag">Contact</div><h2>Get in touch</h2><a class="email" href="mailto:${p.email}">${p.email} ${out}</a><div class="links">${social}${resume}${p.resume?`<a href="/${p.resume}" download>Download résumé</a>`:''}</div><div class="end"><small>© ${p.name} · ${p.location}</small><a href="#top">Back to top ↑</a></div></footer>`
 function page(path,title,desc,body,info){
   const missing=path==='/404.html'
@@ -51,11 +51,11 @@ const home=`<section class="hero"><div>
 <h1>${p.name.split(' ')[0]} <em>${p.name.split(' ').slice(1).join(' ')}</em></h1>
 <p>${p.intro}</p><div class="links"><a class="button" href="#projects">View projects ↓</a>${resume}${social}</div></div>
 <figure class="art"><img fetchpriority="high" src="/assets/analysis.webp" width="1080" height="720" alt="Insurance analysis on a laptop. Increasing the deductible from zero to €2,000 reduced modeled paid losses by 48.2%, from €59.91 million to €31.05 million.">${table}</figure></section>
-<section id="projects"><div class="heading"><h2>Selected projects</h2><span class="tag">${String(projects.length).padStart(2,'0')} case studies</span></div>
-${projects.map(feature).join('')}</section>
 <section id="about" class="split"><div><h2>About me</h2><p>${p.about}</p><p>${p.focus}</p><a class="under" href="${p.linkedin}">Experience on LinkedIn ${out}</a>${optional('Experience',p.experience)}</div>
 <div><div class="tag">Education</div><h3>${p.school}</h3><p>${p.degree}<br>Minor in ${p.minor}<br>Expected ${p.graduation} · ${p.location}</p><p>${p.honors}</p><div class="tag">Selected coursework</div><p>${p.courses}</p>${optional('Actuarial exams',p.exams)}</div></section>
-<section id="skills"><h2>Skills in practice</h2>${p.skills.map(([title,tools,slug])=>`<a class="skill" href="/projects/${slug}/"><strong>${title}</strong><span>${tools}</span><span aria-hidden="true">→</span></a>`).join('')}</section>`
+<section id="skills"><h2>Skills in practice</h2>${p.skills.map(([title,tools,slug])=>`<a class="skill" href="/projects/${slug}/"><strong>${title}</strong><span>${tools}</span><span aria-hidden="true">→</span></a>`).join('')}</section>
+<section id="projects"><div class="heading"><h2>Selected projects</h2><span class="tag">${String(projects.length).padStart(2,'0')} case studies</span></div>
+${projects.map(feature).join('')}</section>`
 page('/',p.name+' | Actuarial & Risk Analytics',p.intro,home,{'@type':'Person',name:p.name,sameAs:[p.github,p.linkedin],affiliation:{'@type':'CollegeOrUniversity',name:p.school}})
 for(const [i,x] of projects.entries()){
  const next=projects[(i+1)%projects.length]
