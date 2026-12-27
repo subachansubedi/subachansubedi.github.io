@@ -6,8 +6,24 @@
   "linkedin": "https://www.linkedin.com/in/subachansubedi/",
   "github": "https://github.com/subachansubedi",
   "intro": "I study computer science and actuarial science at the University of South Florida. I’m curious about how insurers put a price on risk and how businesses plan for uncertainty.",
-  "about": "During my finance and data analytics internship at Idea Connection, I used Excel to reconcile transactions and investigate why financial results differed from forecasts. I also taught accounting and mathematics, where I learned to explain the reasoning behind each calculation.",
-  "focus": "I bring that teaching experience to my analysis. When I build a dashboard or estimate insurance costs, I want someone else to understand what shaped the result and where the uncertainty lies. I’m seeking a Summer 2027 internship in actuarial or data analysis.",
+  "about": [
+    [
+      "My interests",
+      "I’m interested in which drivers file claims more often, how much those claims cost and what that means for insurance premiums."
+    ],
+    [
+      "How I work",
+      "I check dashboard figures against the source records and test how much a single large claim can change an estimate."
+    ],
+    [
+      "Communication",
+      "Teaching accounting and mathematics helped me explain the steps behind a number in plain language."
+    ],
+    [
+      "What I’m looking for",
+      "A Summer 2027 internship in actuarial analysis or data analytics, especially in insurance or financial risk."
+    ]
+  ],
   "school": "University of South Florida",
   "degree": "B.S. Computer Science",
   "minor": "Actuarial Science",
@@ -15,7 +31,32 @@
   "honors": "3.93 GPA · USF Green and Gold Presidential Award",
   "courses": "Probability and statistics, actuarial mathematics, insurance principles, risk analytics, database design and accounting.",
   "resume": "",
-  "experience": [],
+  "experience": [
+    {
+      "dates": "May 2026 – Present",
+      "role": "Student Assistant – Digital Initiatives",
+      "organization": "University of South Florida",
+      "summary": "I maintain Excel records and metadata so people can find materials in USF’s digital collections. I also digitize and edit collection materials using Adobe Creative Cloud and Microsoft Office."
+    },
+    {
+      "dates": "Feb – Jul 2024",
+      "role": "GCE AS & A Level Instructor",
+      "organization": "Academy Cambridge Education (ACE) College",
+      "summary": "I taught accounting and mathematics through worked examples, graded assessments and gave students individual feedback as they prepared for exams."
+    },
+    {
+      "dates": "Feb – Mar 2024",
+      "role": "GCE AS & A Level Instructor",
+      "organization": "Orient College · Contract",
+      "summary": "I taught accounting, economics and business for the Cambridge exams. In revision sessions, students used past papers to practice explaining their reasoning under time pressure."
+    },
+    {
+      "dates": "Jun 2023 – Jan 2024",
+      "role": "Finance and Data Analytics Intern",
+      "organization": "Idea Connection Pvt. Limited",
+      "summary": "I used Excel lookups and PivotTables to reconcile transactions and investigate discrepancies in financial reports. I compared actual results with budgets and forecasts for management reporting."
+    }
+  ],
   "exams": [],
   "skills": [
     [
