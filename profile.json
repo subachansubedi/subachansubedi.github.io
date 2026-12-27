@@ -8,20 +8,24 @@
   "intro": "I study computer science and actuarial science at the University of South Florida. I’m curious about how insurers put a price on risk and how businesses plan for uncertainty.",
   "about": [
     [
-      "My interests",
-      "I’m interested in which drivers file claims more often, how much those claims cost and what that means for insurance premiums."
+      "From accounting to computer science",
+      "I studied accounting, mathematics, economics and business at Global College International. At USF, I use programming and statistics to explore questions I first encountered in finance, like why actual costs differ from forecasts."
     ],
     [
-      "How I work",
-      "I check dashboard figures against the source records and test how much a single large claim can change an estimate."
+      "Insurance and risk",
+      "I’m especially interested in how often claims occur and how much they cost. In my auto insurance project, I tested how changing the deductible affected the losses an insurer would pay."
     ],
     [
-      "Communication",
-      "Teaching accounting and mathematics helped me explain the steps behind a number in plain language."
+      "How I check my work",
+      "I use SQL to trace dashboard totals back to individual records. In a supply chain project, I checked all ten Power BI metrics against SQL queries before identifying where inventory fell short."
     ],
     [
-      "What I’m looking for",
-      "A Summer 2027 internship in actuarial analysis or data analytics, especially in insurance or financial risk."
+      "Teaching and communication",
+      "When I taught accounting and mathematics, I started with a worked example. I take the same approach in my case studies by explaining the business question, the calculation and the limits of the result."
+    ],
+    [
+      "My next step",
+      "I’m looking for a Summer 2027 actuarial or data analyst internship, particularly in insurance pricing, portfolio analysis or financial risk."
     ]
   ],
   "school": "University of South Florida",
@@ -29,7 +33,55 @@
   "minor": "Actuarial Science",
   "graduation": "May 2028",
   "honors": "3.93 GPA · USF Green and Gold Presidential Award",
-  "courses": "Probability and statistics, actuarial mathematics, insurance principles, risk analytics, database design and accounting.",
+  "courses": {
+    "Actuarial science & mathematics": [
+      "MAP 3170|Introduction to Actuarial Mathematics|Fall 2026",
+      "RMI 3011|Principles of Insurance|Fall 2026",
+      "EGN 3443|Probability and Statistics for Engineers",
+      "EGN 4450|Introduction to Linear Systems"
+    ],
+    "Computer science": [
+      "CEN 4020|Software Engineering|Fall 2026",
+      "COP 4710|Database Design|Fall 2026",
+      "COP 4530|Data Structures",
+      "COT 4210|Automata Theory and Formal Languages",
+      "CDA 3201|Computer Logic and Design",
+      "CDA 3201L|Computer Logic Design Lab",
+      "CAP 4103|Mobile Biometrics",
+      "CDA 3103|Computer Organization",
+      "COT 3100|Introduction to Discrete Structures",
+      "COP 3514|Program Design",
+      "COP 2510|Programming Concepts"
+    ],
+    "Cambridge exam credits at USF": [
+      "MAC 1147|Mathematics",
+      "MAC 2311|Calculus AB",
+      "MAC 2312|Calculus BC",
+      "ACG 2001|Accounting",
+      "ACG 3074|Accounting",
+      "ECO 1000|Economics",
+      "ECO 2013|Macroeconomics",
+      "ECO 2023|Microeconomics",
+      "GEB 2011|Business and Management",
+      "GEB 2930|Business Studies",
+      "IDS 2110|General Paper"
+    ],
+    "Engineering, science & general education": [
+      "EGN 3000|Foundations of Engineering",
+      "EGN 3000L|Foundations of Engineering Lab",
+      "EGN 4905|Independent Study",
+      "PHY 2020|Conceptual Physics",
+      "PHY 2048|General Physics I",
+      "PHY 2048L|General Physics I Laboratory",
+      "PHY 2049|General Physics II",
+      "PHY 2049L|General Physics II Laboratory",
+      "EVR 2001|Introduction to Environmental Science",
+      "ENC 1101|Composition I",
+      "HUM 1020|Introduction to Humanities",
+      "GEO 2400|Human Geography",
+      "POS 2041|American National Government"
+    ]
+  },
   "resume": "",
   "experience": [
     {
@@ -39,19 +91,19 @@
       "summary": "I maintain Excel records and metadata so people can find materials in USF’s digital collections. I also digitize and edit collection materials using Adobe Creative Cloud and Microsoft Office."
     },
     {
-      "dates": "Feb – Jul 2024",
+      "dates": "February 2024 – July 2024",
       "role": "GCE AS & A Level Instructor",
       "organization": "Academy Cambridge Education (ACE) College",
       "summary": "I taught accounting and mathematics through worked examples, graded assessments and gave students individual feedback as they prepared for exams."
     },
     {
-      "dates": "Feb – Mar 2024",
+      "dates": "February 2024 – March 2024",
       "role": "GCE AS & A Level Instructor",
       "organization": "Orient College · Contract",
       "summary": "I taught accounting, economics and business for the Cambridge exams. In revision sessions, students used past papers to practice explaining their reasoning under time pressure."
     },
     {
-      "dates": "Jun 2023 – Jan 2024",
+      "dates": "June 2023 – January 2024",
       "role": "Finance and Data Analytics Intern",
       "organization": "Idea Connection Pvt. Limited",
       "summary": "I used Excel lookups and PivotTables to reconcile transactions and investigate discrepancies in financial reports. I compared actual results with budgets and forecasts for management reporting."
@@ -89,5 +141,18 @@
       "GitHub, Jupyter notebooks and documented SQL checks",
       "supply"
     ]
-  ]
+  ],
+  "highSchool": {
+    "name": "Global College International",
+    "degree": "Cambridge International AS & A Levels",
+    "dates": "July 2021 – June 2023",
+    "subjects": [
+      "Mathematics",
+      "Accounting",
+      "Economics",
+      "Business",
+      "General Paper"
+    ]
+  },
+  "deansList": "Fall 2024, Spring 2025 and Spring 2026"
 }

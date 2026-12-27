@@ -52,12 +52,22 @@ const home=`<section class="hero"><div>
 <p>${p.intro}</p><div class="links"><a class="button" href="#projects">View projects ↓</a>${resume}${social}</div></div>
 <figure class="art"><img fetchpriority="high" src="/assets/analysis.webp" width="1080" height="720" alt="Insurance analysis on a laptop. Increasing the deductible from zero to €2,000 reduced modeled paid losses by 48.2%, from €59.91 million to €31.05 million.">${table}</figure></section>
 <section id="about" class="split"><div><h2>About me</h2><ul class="facts">${p.about.map(([label,detail])=>`<li><strong>${label}</strong> ${detail}</li>`).join('')}</ul></div>
-<div><div class="tag">Education</div><h3>${p.school}</h3><p>${p.degree}<br>Minor in ${p.minor}<br>Expected ${p.graduation} · ${p.location}</p><p>${p.honors}</p><div class="tag">Selected coursework</div><p>${p.courses}</p>${optional('Actuarial exams',p.exams)}</div></section>
+<div class="education"><h2>Education</h2>
+<h3>${p.school}</h3><strong>${p.degree} · Minor in ${p.minor}</strong>
+<p>Expected ${p.graduation} · ${p.location}<br>${p.honors}</p>
+<p>Dean’s List · ${p.deansList}</p>${optional('Actuarial exams',p.exams)}
+<h3>${p.highSchool.name}</h3><strong>${p.highSchool.degree}</strong>
+<p>${p.highSchool.dates}<br>${p.highSchool.subjects.join(' · ')}</p>
+<h3>Coursework</h3>
+${Object.entries(p.courses).map(([area,rows])=>`<details><summary>${area}</summary><ul>${rows.map(row=>{
+ const [code,title,term]=row.split('|')
+ return `<li><span>${code}</span><div>${title}${term?`<small>${term} · Listed in progress</small>`:''}</div></li>`
+}).join('')}</ul></details>`).join('')}
+</div></section>
 <section id="experience">
 <div class="heading"><h2>Experience</h2><a class="under" href="${p.linkedin}">View LinkedIn ${out}</a></div>
 ${p.experience.map(job=>`<div class="position">
-<div class="tag">${job.dates}</div>
-<div><h3>${job.role}</h3><strong>${job.organization}</strong></div>
+<div><h3>${job.role}</h3><strong>${job.organization}</strong><div class="period">${job.dates}</div></div>
 <p>${job.summary}</p></div>`).join('')}
 </section>
 <section id="skills"><h2>Skills in practice</h2>${p.skills.map(([title,tools,slug])=>`<a class="skill" href="/projects/${slug}/"><strong>${title}</strong><span>${tools}</span><span aria-hidden="true">→</span></a>`).join('')}</section>

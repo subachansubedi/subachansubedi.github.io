@@ -40,3 +40,5 @@ git push origin main
 ```
 
 Check that only intended public files are staged. Monitor **Actions → pages build and deployment**. After it completes, verify the homepage, case study deep links, social preview, contact links and an unknown URL. Check a narrow screen and keyboard navigation. To roll back, revert the relevant commit and push the revert.
+
+Update highSchool and deansList in profile.json. Each courses group takes entries formatted as CODE|Title or CODE|Title|Term for work listed in progress. Remove the term only after completion is verified.
