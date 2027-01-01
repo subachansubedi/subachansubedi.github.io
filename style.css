@@ -179,3 +179,5 @@ nav a{min-height:44px}
 .education li{display:grid;grid-template-columns:86px 1fr;font-size:15px;color:var(--text);padding:5px 0}
 .education li span{font:13px/1.85 Mono}
 .education small{display:block;color:var(--accent);font-size:13px}
+
+.hero .contacts{display:flex;gap:inherit}

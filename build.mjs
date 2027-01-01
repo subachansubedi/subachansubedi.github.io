@@ -49,7 +49,7 @@ if(p.resume&&!existsSync(p.resume))throw Error('Missing résumé')
 const home=`<section class="hero"><div>
 <div class="tag role">${p.role}</div>
 <h1>${p.name.split(' ')[0]} <em>${p.name.split(' ').slice(1).join(' ')}</em></h1>
-<p>${p.intro}</p><div class="links"><a class="button" href="#projects">View projects ↓</a>${resume}<a href="mailto:${p.email}">Email me ${out}</a></div></div>
+<p>${p.intro}</p><div class="links"><a class="button" href="#projects">View projects ↓</a>${resume}<span class="contacts"><a href="mailto:${p.email}">Email me ${out}</a><a href="${p.linkedin}">LinkedIn ${out}</a></span></div></div>
 <figure class="art"><img fetchpriority="high" src="/assets/analysis.webp" width="1080" height="720" alt="Insurance analysis on a laptop. Increasing the deductible from zero to €2,000 reduced modeled paid losses by 48.2%, from €59.91 million to €31.05 million.">${table}</figure></section>
 <section id="about" class="split"><div><h2>About me</h2><ul class="facts">${p.about.map(([label,detail])=>`<li><strong>${label}</strong> ${detail}</li>`).join('')}</ul></div>
 <div class="education"><h2>Education</h2>
